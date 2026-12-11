@@ -2,3 +2,5 @@ numpy==2.4.3
 torch==2.6.0
 scikit-learn==1.8.0
 matplotlib==3.10.8
+transformers==4.57.6
+safetensors==0.7.0

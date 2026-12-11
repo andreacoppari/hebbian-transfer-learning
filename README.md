@@ -1,4 +1,19 @@
-# Hebbian transfer learning: a pilot study
+# DINOv2-to-student Hebbian transfer
+
+The main experiment now trains a standalone, two-layer student to reproduce representations from a frozen pretrained DINOv2-small teacher. Both student layers use local, teacher-driven delta-Hebbian updates; after training the student runs without DINO. The rule uses an error/teaching signal and is not an unsupervised pure Hebbian rule or evidence of human knowledge transfer. See [the DINO experiment report](paper/dino.html) ([Markdown](paper/dino.md)) and [results](results/dino/).
+
+To reproduce, install `requirements.txt`, download the public DINOv2-small `config.json` and `model.safetensors` at revision `ed25f3a31f01632728cabb09d1542f84ab7b0056` from https://huggingface.co/facebook/dinov2-small into a directory, then run:
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 MPLCONFIGDIR=/tmp/matplotlib-hebbian python experiments/dino_transfer.py --model /path/to/checkpoint --teacher-cache /tmp/dino-digits-features.npz
+python -m unittest discover -s tests -v
+```
+
+The cached feature file is a disposable local optimization. Delete it if changing the teacher or preprocessing: the cache checks the data but does not track model identity. The figures and metrics are exploratory, using a small handwritten-digit dataset and three overlapping splits.
+
+## Earlier pilot
+
+### Frozen-encoder pilot
 
 This repository tests whether a supervised Hebbian readout can use features from a frozen visual encoder trained on different digit classes. The experiment is a small **machine-to-machine** study; it does not demonstrate knowledge transfer to a person. The measured result is negative for this particular transfer setup: pretrained features underperform both raw pixels and random features for the Hebbian readout. See [the illustrated research report](paper/paper.md) ([HTML](paper/paper.html)), [results](results/summary.json), and [figure](results/accuracy.png).
 
