@@ -1,0 +1,5 @@
+{
+  "teacher": "untrained Dinov2Model initialized with torch seed 101",
+  "image_sha256": "385466cf0d04330f44a461ec87cac4fe3cf11c3f6bdd99ece76248ed109fecf7",
+  "note": "One random teacher initialization; no random teacher feature weights are saved."
+}

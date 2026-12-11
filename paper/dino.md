@@ -1,5 +1,7 @@
 # Local teacher-driven learning transfers DINOv2 feature structure to a small multilayer network: a digit-image pilot
 
+> This digit-only pilot is superseded by the [CIFAR-10 research draft](cifar.html), which includes stronger controls and a fuller related-work discussion.
+
 ## Abstract
 
 Can a small neural network acquire representations of a large pretrained visual model using local learning rules? We paired images from the scikit-learn digits dataset with embeddings from a frozen DINOv2-small teacher and trained both layers of a 64–256–384 multilayer student using teacher-driven local delta updates. On three stratified 70/30 splits, the student achieved mean cosine similarity 0.563 to standardized teacher features on held-out images, compared with 0.022 when teacher targets were shuffled and 0.633 for a student trained by backpropagation. A logistic probe on the locally trained student achieved 94.6% digit accuracy, compared with 92.9% for the shuffled-target student and 96.5% for raw pixels. These results show that, in this limited setting, paired teacher activity can shape the representations of a standalone student. They do not establish an advantage over standard distillation, general-purpose visual transfer, or knowledge transfer to a human.
@@ -46,3 +48,13 @@ Follow-up work should evaluate larger independent natural-image datasets, held-o
 ## Reproducibility
 
 Run `experiments/dino_transfer.py`; the repository README specifies dependencies and checkpoint retrieval. [Per-seed results](../results/dino/metrics.csv), [versions and checkpoint hash](../results/dino/metadata.json), [figures](../results/dino/transfer.pdf), and the learned student weights are included. A student weight file contains NumPy arrays `w1`, `b1`, `w2`, `b2`; inference is `tanh((pixels / 16) @ w1 + b1) @ w2 + b2` for flattened scikit-learn digit images. No DINO model is required for student inference. The weights reproduce standardized teacher features for their training split, not unstandardized DINO features.
+
+## Related work and references
+
+Teacher–student distillation is established [1], as is training neural networks using local error signals [2]. The DINOv2 model used as teacher was introduced by Oquab et al. [3]. Magotra and Kim [4] previously studied Hebbian transfer learning, and Illing et al. [5] emphasize the importance of shallow and random-feature controls. The present pilot combines known ingredients and does not establish a novel method; see the later CIFAR-10 draft for a broader discussion and controls.
+
+1. G. Hinton, O. Vinyals and J. Dean, “Distilling the Knowledge in a Neural Network,” 2015. https://arxiv.org/abs/1503.02531
+2. A. Nøkland and L. H. Eidnes, “Training Neural Networks with Local Error Signals,” ICML, 2019. https://proceedings.mlr.press/v97/nokland19a.html
+3. M. Oquab et al., “DINOv2: Learning Robust Visual Features without Supervision,” 2023. https://arxiv.org/abs/2304.07193
+4. A. Magotra and J. Kim, “Improvement of Heterogeneous Transfer Learning Efficiency by Using Hebbian Learning Principle,” Applied Sciences, 2020. https://doi.org/10.3390/app10165631
+5. B. Illing, W. Gerstner and J. Brea, “Biologically plausible deep learning — but how far can we go with shallow networks?”, Neural Networks, 2019. https://doi.org/10.1016/j.neunet.2019.06.001

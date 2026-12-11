@@ -1,5 +1,20 @@
 # DINOv2-to-student Hebbian transfer
 
+## Natural-image experiment and current research status
+
+A stronger exploratory experiment evaluates a DINOv2 teacher and locally trained student on CIFAR-10, with fixed-hidden, shuffled-target, ridge and backpropagation controls. See the [illustrated research draft](paper/cifar.html), [per-run data](results/cifar/metrics.csv), and [literature and novelty audit](research/literature.md). The fixed-hidden control approaches the locally trained student, so the existing evidence does **not** establish a major-venue contribution. The CIFAR-10 test subset has been inspected and is not an untouched final holdout.
+
+Download the official `cifar-10-python.tar.gz` from [the dataset page](https://www.cs.toronto.edu/~kriz/cifar.html) (the script checks its published MD5), then run:
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 MPLCONFIGDIR=/tmp/matplotlib-hebbian python experiments/cifar_transfer.py --archive /path/to/cifar-10-python.tar.gz --model /path/to/dinov2-small
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 MPLCONFIGDIR=/tmp/matplotlib-hebbian python experiments/cifar_random_teacher.py --archive /path/to/cifar-10-python.tar.gz --model /path/to/dinov2-small
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 MPLCONFIGDIR=/tmp/matplotlib-hebbian python experiments/cifar_matched_view.py --archive /path/to/cifar-10-python.tar.gz --model /path/to/dinov2-small
+MPLCONFIGDIR=/tmp/matplotlib-hebbian python experiments/plot_cifar_ablations.py
+```
+
+Its teacher cache checks selected image identity, but not checkpoint identity: remove the cache when changing teacher weights or preprocessing. The DINO checkpoint is not included in the repository.
+
 The main experiment now trains a standalone, two-layer student to reproduce representations from a frozen pretrained DINOv2-small teacher. Both student layers use local, teacher-driven delta-Hebbian updates; after training the student runs without DINO. The rule uses an error/teaching signal and is not an unsupervised pure Hebbian rule or evidence of human knowledge transfer. See [the DINO experiment report](paper/dino.html) ([Markdown](paper/dino.md)) and [results](results/dino/).
 
 To reproduce, install `requirements.txt`, download the public DINOv2-small `config.json` and `model.safetensors` at revision `ed25f3a31f01632728cabb09d1542f84ab7b0056` from https://huggingface.co/facebook/dinov2-small into a directory, then run:

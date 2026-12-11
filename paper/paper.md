@@ -6,7 +6,7 @@ We test whether a simple supervised Hebbian readout can classify previously unse
 
 ## Introduction
 
-Hebbian rules connect changes in a model synapse to presynaptic and postsynaptic activity. Such rules offer an abstraction for studying learning with local signals, but implementing one in an artificial network does not establish that the biological brain learns in the same way. Prior work has already studied Hebbian transfer in artificial networks, including [Gou et al. (2020)](https://www.mdpi.com/2076-3417/10/16/5631) and [Rezk et al. (2024)](https://mlanthology.org/icmlw/2024/rezk2024icmlw-liouna/). We therefore make no claim that the general research area is novel.
+Hebbian rules connect changes in a model synapse to presynaptic and postsynaptic activity. Such rules offer an abstraction for studying learning with local signals, but implementing one in an artificial network does not establish that the biological brain learns in the same way. Prior work has already studied Hebbian transfer in artificial networks, including [Magotra and Kim (2020)](https://www.mdpi.com/2076-3417/10/16/5631) and [Rezk et al. (2024)](https://mlanthology.org/icmlw/2024/rezk2024icmlw-liouna/). We therefore make no claim that the general research area is novel.
 
 We ask a narrower question: does a simple Hebbian readout benefit from representations pretrained on different classes of a small visual dataset? Comparisons with untrained features and pixels help distinguish transfer of useful representations from classification that works without source pretraining. This pilot is exploratory and does not establish a general result about Hebbian learning or representation transfer.
 

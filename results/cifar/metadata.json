@@ -1,0 +1,14 @@
+{
+  "teacher": "facebook/dinov2-small",
+  "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "checkpoint_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+  "archive_md5": "c58f30108f718f92721af3b95e74349a",
+  "selected_images_sha256": "385466cf0d04330f44a461ec87cac4fe3cf11c3f6bdd99ece76248ed109fecf7",
+  "n_train": 3000,
+  "n_validation": 1000,
+  "n_test": 2000,
+  "student_input": "8x8 RGB area downsample",
+  "teacher_input": "56x56 bicubic",
+  "seed_count": 3,
+  "epochs": 50
+}
