@@ -10,6 +10,10 @@ Hebbian rules connect changes in a model synapse to presynaptic and postsynaptic
 
 We ask a narrower question: does a simple Hebbian readout benefit from representations pretrained on different classes of a small visual dataset? Comparisons with untrained features and pixels help distinguish transfer of useful representations from classification that works without source pretraining. This pilot is exploratory and does not establish a general result about Hebbian learning or representation transfer.
 
+## Study design
+
+The study has two stages. First, a source classifier learns visual features from digits 0–4. Second, its encoder is frozen and a new readout learns to distinguish digits 5–9. The target readout is fitted separately on pixels, the untrained encoder, and the pretrained encoder. This comparison asks whether the learned representation helps the Hebbian rule beyond what the same rule achieves without pretraining.
+
 ## Methods
 
 ### Data and splits
@@ -35,7 +39,23 @@ We report mean test accuracy and sample standard deviation over five paired seed
 | 20 | 93.3 ± 2.4 | 85.7 ± 3.7 | 65.1 ± 0.9 | 79.7 ± 3.6 |
 | 100 | 93.7 ± 1.1 | 86.9 ± 3.5 | 65.1 ± 0.5 | 91.1 ± 1.7 |
 
-Values are percentages, mean ± sample standard deviation over five seeds. [Figure 1](../results/accuracy.png) includes all six conditions. Source validation probe accuracy was 99.6–100.0%; successful source classification did not translate to useful target features for this readout. At every tested sample size, the pretrained Hebbian condition had lower mean accuracy than the random-feature and pixel Hebbian conditions. The fixed Euclidean centroid geometry may be poorly matched to the source-trained representation, as the stronger logistic readout indicates, but this experiment does not identify a causal mechanism.
+Values are percentages, mean ± sample standard deviation over five seeds. Source validation probe accuracy was 99.6–100.0%; successful source classification did not translate to useful target features for this readout.
+
+![Target accuracy as a function of labeled examples per class for all representations and readouts.](../results/accuracy.png)
+
+**Figure 1. Target accuracy by training-set size.** Points are five-seed means; error bars show sample standard deviations. Lines distinguish input representations and marker shapes distinguish readouts. The target test split is identical for all conditions within a seed.
+
+The comparison is paired: each line in Figure 2 follows the same seed across representations. The pretrained Hebbian condition scored below both controls for every seed and every sample size. At 20 examples per class, its mean deficit was 28.2 percentage points relative to pixels and 20.6 points relative to random features. Figure 3 shows these paired differences directly. Because splits overlap and only five seeds are used, these observations should not be treated as independent replications or formal evidence of a population effect.
+
+![Individual paired seed results for the Hebbian readout.](../results/paired_seeds.png)
+
+**Figure 2. Individual runs.** Each line joins results from the same seed and target samples across the three representations. Panels show the four target training-set sizes.
+
+![Paired differences between pretrained features and control representations.](../results/paired_differences.png)
+
+**Figure 3. Paired accuracy differences.** Each point is a seed-specific difference; lines connect the mean differences across sample sizes. Values below zero favor the named control over pretrained features.
+
+The fixed Euclidean centroid geometry may be poorly matched to the source-trained representation, as the stronger logistic readout indicates, but this experiment does not identify a causal mechanism.
 
 ## Discussion and limitations
 
